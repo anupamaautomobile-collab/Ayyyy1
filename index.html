@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Ayona ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+font-family:Arial, sans-serif;
+overflow:hidden;
+}
+.card{
+background:white;
+padding:30px;
+border-radius:22px;
+text-align:center;
+box-shadow:0 20px 40px rgba(0,0,0,.3);
+max-width:320px;
+animation:pop 0.8s ease;
+}
+h1{color:#ff0055;}
+p{color:#444;font-size:1.1em;}
+.buttons{
+margin-top:20px;
+}
+button{
+padding:12px 22px;
+font-size:1em;
+border:none;
+border-radius:30px;
+cursor:pointer;
+margin:8px;
+}
+#yes{
+background:#ff0055;
+color:white;
+}
+#no{
+background:#ddd;
+color:#555;
+position:relative;
+}
+.emojis{
+font-size:26px;
+margin-top:15px;
+animation:float 2s infinite;
+}
+@keyframes pop{
+0%{transform:scale(.8);opacity:0}
+100%{transform:scale(1);opacity:1}
+}
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-12px)}
+100%{transform:translateY(0)}
+}
+</style>
+</head>
+<body>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_54c32cfc7b.mp3">
+</audio>
+
+<div class="card" id="card">
+<h1>Ayona 💖</h1>
+<p>Will you be my Valentine? 🌹</p>
+
+<div class="buttons">
+<button id="yes" onclick="yesClicked()">YES ❤️</button>
+<button id="no" onmouseover="moveNo()">NO 😏</button>
+</div>
+
+<div class="emojis">🌹💐❤️💕😍</div>
+</div>
+
+<script>
+function moveNo(){
+const noBtn = document.getElementById("no");
+const x = Math.random() * 150 - 75;
+const y = Math.random() * 150 - 75;
+noBtn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+function yesClicked(){
+document.getElementById("card").innerHTML = `
+<h1>Yayyy! 😍💖</h1>
+<p>I knew it!<br>
+You just made my heart very happy 💘<br><br>
+Now you are officially my Valentine 🌹</p>
+<div class="emojis">🥰❤️🌹💐💖</div>
+`;
+}
+</script>
+
+</body>
+</html>
